@@ -1,0 +1,161 @@
+.test-page h1 {
+  margin-bottom: 1rem;
+}
+
+.test-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 480px;
+}
+
+.test-field label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.test-field select {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.test-manual-id {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.test-manual-id::placeholder {
+  color: var(--text-muted);
+}
+
+.test-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.test-running {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.test-instruction {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.test-timer {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  color: var(--accent-light);
+  margin-bottom: 1.5rem;
+}
+
+.live-eeg {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.live-eeg h3 {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.live-eeg-values {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.small {
+  font-size: 0.8rem;
+}
+
+.test-results h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.stress-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 2px solid;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.results-summary {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+.suggested-songs {
+  margin-bottom: 1.5rem;
+}
+
+.suggested-songs h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.suggested-songs ul {
+  list-style: none;
+  margin: 0.5rem 0 1rem;
+}
+
+.suggested-songs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.song-name {
+  font-weight: 500;
+}
+
+.song-cat {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.results-actions {
+  margin-top: 1rem;
+}
+
+.test-firebase-note {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.test-firebase-note code {
+  background: var(--bg-elevated);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
