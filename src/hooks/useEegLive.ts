@@ -3,7 +3,7 @@ import { ref, onValue } from 'firebase/database'
 import { db } from '@/lib/firebase'
 import { DB_PATHS } from '@/lib/constants'
 
-export type EegReading = {
+export type EegReading = Record<string, unknown> & {
   alpha?: number
   beta?: number
   theta?: number

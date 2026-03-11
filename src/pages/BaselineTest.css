@@ -1,0 +1,77 @@
+.baseline-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.baseline-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.baseline-card h1 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.baseline-intro {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.baseline-instruction {
+  margin-bottom: 1rem;
+}
+
+.baseline-select,
+.baseline-manual-id {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.baseline-card .btn {
+  margin-top: 1rem;
+}
+
+.baseline-running {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.baseline-phase {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.baseline-timer {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  color: var(--accent-light);
+}
+
+.baseline-signal {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.baseline-done {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.baseline-done p {
+  margin-bottom: 1rem;
+}
+
+.muted {
+  color: var(--text-muted);
+}

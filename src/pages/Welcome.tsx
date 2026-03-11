@@ -1,20 +1,27 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useUser } from '@/contexts/UserContext'
+import { REASONS } from '@/lib/constants'
 import './Welcome.css'
 
 export default function Welcome() {
   const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
   const [age, setAge] = useState('')
-  const [goal, setGoal] = useState('')
+  const [reason, setReason] = useState('')
   const { setUserInfo } = useUser()
   const navigate = useNavigate()
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!name.trim()) return
-    setUserInfo({ name: name.trim(), age: age.trim(), goal: goal.trim() || undefined })
-    navigate('/dashboard')
+    if (!name.trim() || !reason) return
+    setUserInfo({
+      name: name.trim(),
+      email: email.trim(),
+      age: age.trim(),
+      reason,
+    })
+    navigate('/connect')
   }
 
   return (
@@ -22,10 +29,10 @@ export default function Welcome() {
       <div className="welcome-card">
         <h1>NeuroCalm</h1>
         <p className="welcome-tagline">EEG stress detection & calming music</p>
-        <p className="welcome-intro">Tell us a bit about you to get started.</p>
+        <p className="welcome-intro">Create an account to get started.</p>
         <form onSubmit={handleSubmit} className="welcome-form">
           <label>
-            Your name
+            Name <span className="required">*</span>
             <input
               type="text"
               value={name}
@@ -33,6 +40,15 @@ export default function Welcome() {
               placeholder="e.g. Rahul"
               required
               autoFocus
+            />
+          </label>
+          <label>
+            Email address
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="e.g. rahul@example.com"
             />
           </label>
           <label>
@@ -46,13 +62,12 @@ export default function Welcome() {
             />
           </label>
           <label>
-            What brings you here?
-            <select value={goal} onChange={(e) => setGoal(e.target.value)}>
-              <option value="">Select…</option>
-              <option value="try">Just trying the app</option>
-              <option value="stress">Manage stress</option>
-              <option value="focus">Improve focus</option>
-              <option value="other">Other</option>
+            Why have you come to the site? <span className="required">*</span>
+            <select value={reason} onChange={(e) => setReason(e.target.value)} required>
+              <option value="">Select a reason…</option>
+              {REASONS.map((r) => (
+                <option key={r.id} value={r.id}>{r.label}</option>
+              ))}
             </select>
           </label>
           <button type="submit" className="btn btn-primary btn-block">

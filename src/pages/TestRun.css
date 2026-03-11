@@ -1,0 +1,119 @@
+.test-run-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.test-run-page h1 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.test-run-running-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1.2fr);
+  gap: 2rem;
+  align-items: flex-start;
+  padding-top: 1.5rem;
+}
+
+.test-run-instructions section {
+  margin-bottom: 1.25rem;
+}
+
+.test-run-instructions h2 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.test-run-instructions ol {
+  margin: 0 0 0 1.25rem;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.test-run-instructions p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.test-run-subtitle {
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.test-run-list {
+  margin: 0 0 0.75rem 1.25rem;
+  padding: 0;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.test-run-eyes {
+  margin-top: 0.5rem;
+  color: var(--accent-light);
+}
+
+.test-run-device {
+  margin-bottom: 1rem;
+}
+
+.test-run-device label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.test-run-device select,
+.test-run-device input {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.test-run-phase {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.test-run-timer {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  color: var(--accent-light);
+}
+
+.test-run-running-main {
+  text-align: center;
+}
+
+.test-run-running-panel {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+}
+
+.test-run-panel-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.test-run-done {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.test-run-done p {
+  margin-bottom: 1rem;
+}

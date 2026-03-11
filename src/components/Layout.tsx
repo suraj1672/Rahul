@@ -16,8 +16,7 @@ export default function Layout() {
       <header className="header">
         <NavLink to="/dashboard" className="logo">NeuroCalm</NavLink>
         <nav className="nav">
-          <NavLink to="/dashboard" end>Dashboard</NavLink>
-          <NavLink to="/test">Run Test</NavLink>
+          <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/history">History</NavLink>
         </nav>
         <div className="header-user">

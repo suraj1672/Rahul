@@ -1,0 +1,73 @@
+.result-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.result-page h1 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.result-section {
+  margin-bottom: 1.5rem;
+}
+
+.result-section h2 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+.result-graph {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.result-chart {
+  height: 120px;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.result-chart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.result-chart-caption {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.result-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 2px solid;
+  font-weight: 600;
+}
+
+.result-explanation {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.result-actions {
+  margin-top: 1.5rem;
+}
+
+.result-actions .btn {
+  width: 100%;
+  max-width: 240px;
+  padding: 0.75rem;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

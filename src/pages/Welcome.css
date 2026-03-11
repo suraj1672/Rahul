@@ -58,6 +58,10 @@
   border-color: var(--accent);
 }
 
+.required {
+  color: var(--stress);
+}
+
 .welcome-form .btn-block {
   width: 100%;
   margin-top: 0.5rem;

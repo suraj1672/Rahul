@@ -1,6 +1,6 @@
 import { useUser } from '@/contexts/UserContext'
 import { useUserSessions } from '@/hooks/useEegSessions'
-import { TEST_TYPES } from '@/lib/constants'
+import { GENERAL_TESTS } from '@/lib/constants'
 import { getStressLabel, getStressColor } from '@/lib/stress'
 import './History.css'
 
@@ -8,7 +8,7 @@ export default function History() {
   const { user } = useUser()
   const { sessions, loading } = useUserSessions(user?.localId ?? null)
 
-  const testTypeName = (id: string) => TEST_TYPES.find((t) => t.id === id)?.name ?? id
+  const testTypeName = (id: string) => GENERAL_TESTS.find((t) => t.id === id)?.name ?? id
 
   return (
     <div className="history-page">

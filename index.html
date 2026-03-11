@@ -10,7 +10,28 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="open-directly-msg" style="display:none; font-family:system-ui; max-width:420px; margin:40px auto; padding:24px; background:#1e293b; color:#f1f5f9; border-radius:12px; text-align:center;">
+        <h1 style="color:#5eead4; font-size:1.25rem; margin-bottom:8px;">NeuroCalm</h1>
+        <p style="margin-bottom:16px;">You opened <code>index.html</code> directly. This app must be run from a server.</p>
+        <p style="margin-bottom:16px; font-size:0.9rem;"><strong>To see the dashboard:</strong></p>
+        <ol style="text-align:left; margin:0 0 16px 24px; padding:0; font-size:0.9rem;">
+          <li>Open Terminal (or Command Prompt)</li>
+          <li>Go to the project folder: <code>cd /Users/suraj/Desktop/Rahul</code></li>
+          <li>Run: <code>npm run dev</code></li>
+          <li>In your browser, open: <strong><a href="http://localhost:5173" style="color:#5eead4;">http://localhost:5173</a></strong></li>
+        </ol>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      setTimeout(function(){
+        var root = document.getElementById('root');
+        var msg = document.getElementById('open-directly-msg');
+        if (msg && root && root.children.length === 1 && root.querySelector('#open-directly-msg')) {
+          msg.style.display = 'block';
+        }
+      }, 2000);
+    </script>
   </body>
 </html>
