@@ -19,23 +19,62 @@ export function useDevices() {
       setLoading(false)
       return
     }
-    const r = ref(db, DB_PATHS.devices())
-    const unsub = onValue(r, (snap) => {
-      const val = snap.val()
-      if (!val) {
-        setDevices([])
-      } else {
-        setDevices(
-          Object.entries(val).map(([id, d]: [string, unknown]) => ({
-            id,
-            name: (d as { name?: string }).name ?? id,
-            lastSeen: (d as { lastSeen?: number }).lastSeen,
-          }))
-        )
-      }
+    let devicesFromNode: Record<string, DeviceInfo> = {}
+    let devicesFromLive: Record<string, DeviceInfo> = {}
+
+    const mergeAndSet = () => {
+      const merged = new Map<string, DeviceInfo>()
+      Object.values(devicesFromLive).forEach((d) => merged.set(d.id, d))
+      Object.values(devicesFromNode).forEach((d) => merged.set(d.id, { ...merged.get(d.id), ...d }))
+
+      const sorted = Array.from(merged.values()).sort((a, b) => {
+        const an = Number(a.id)
+        const bn = Number(b.id)
+        const aIsNum = !Number.isNaN(an)
+        const bIsNum = !Number.isNaN(bn)
+        if (aIsNum && bIsNum) return an - bn
+        if (aIsNum) return -1
+        if (bIsNum) return 1
+        return a.id.localeCompare(b.id)
+      })
+      setDevices(sorted)
       setLoading(false)
+    }
+
+    const unsubDevices = onValue(ref(db, DB_PATHS.devices()), (snap) => {
+      const val = snap.val()
+      devicesFromNode = {}
+      if (val && typeof val === 'object') {
+        for (const [id, d] of Object.entries(val as Record<string, unknown>)) {
+          devicesFromNode[id] = {
+            id,
+            name: (d as { name?: string }).name ?? `NodeMCU ${id}`,
+            lastSeen: (d as { lastSeen?: number }).lastSeen,
+          }
+        }
+      }
+      mergeAndSet()
     })
-    return () => unsub()
+
+    // Auto-discover device IDs directly from live Firebase path (e.g. 1,2,3,4)
+    const unsubLive = onValue(ref(db, DB_PATHS.eegLiveRoot()), (snap) => {
+      const val = snap.val()
+      devicesFromLive = {}
+      if (val && typeof val === 'object') {
+        for (const id of Object.keys(val as Record<string, unknown>)) {
+          devicesFromLive[id] = {
+            id,
+            name: `NodeMCU ${id}`,
+          }
+        }
+      }
+      mergeAndSet()
+    })
+
+    return () => {
+      unsubDevices()
+      unsubLive()
+    }
   }, [db])
 
   return { devices, loading }

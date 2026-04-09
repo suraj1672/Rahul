@@ -1,10 +1,13 @@
 .history-page h1 {
-  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
 }
 
 .history-intro {
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.75rem;
 }
 
 .history-list {
@@ -17,8 +20,11 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1rem 1.25rem;
+  padding: 1.1rem 1.4rem;
+  transition: border-color 0.15s;
 }
+
+.history-card:hover { border-color: var(--border-strong); }
 
 .history-card-header {
   display: flex;
@@ -28,17 +34,30 @@
 }
 
 .history-type {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 
 .history-level {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-xs);
+  background: rgba(255,255,255,0.06);
 }
 
 .history-card-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.85rem;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
+
+.history-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.muted { color: var(--text-muted); font-size: 0.9rem; }

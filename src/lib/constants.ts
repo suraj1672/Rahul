@@ -81,6 +81,7 @@ export const DB_PATHS = {
   userProfile: (uid: string) => `users/${uid}/profile`,
   sessions: (uid: string) => `users/${uid}/sessions`,
   session: (uid: string, sessionId: string) => `users/${uid}/sessions/${sessionId}`,
+  eegLiveRoot: () => LIVE_PATH_PREFIX,
   eegLive: (deviceId: string) => `${LIVE_PATH_PREFIX}/${deviceId}`,
   eegSessions: () => `eeg_sessions`,
   devices: () => `devices`,

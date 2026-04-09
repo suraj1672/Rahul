@@ -4,40 +4,60 @@
   flex-direction: column;
 }
 
+/* ─── Header ─────────────────────────────────────────── */
 .header {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  height: 56px;
+  background: rgba(8,14,26,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-strong);
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
 .logo {
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-weight: 800;
+  font-size: 1.15rem;
   color: var(--accent-light);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.logo::before {
+  content: '⬡';
+  color: var(--accent);
+  font-size: 1rem;
 }
 
 .nav {
   display: flex;
-  gap: 1rem;
+  gap: 0.25rem;
 }
 
 .nav a {
   color: var(--text-muted);
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.15s, background 0.15s;
 }
 
 .nav a:hover {
   color: var(--text);
   background: var(--bg-elevated);
+  text-decoration: none;
 }
 
 .nav a.active {
   color: var(--accent-light);
-  background: var(--bg-elevated);
+  background: rgba(14,165,233,0.12);
 }
 
 .header-user {
@@ -52,50 +72,11 @@
   color: var(--text-muted);
 }
 
+/* ─── Main ───────────────────────────────────────────── */
 .main {
   flex: 1;
-  padding: 1.5rem;
-  max-width: 1200px;
+  padding: 2rem 1.5rem;
+  max-width: 1160px;
   margin: 0 auto;
   width: 100%;
-}
-
-.screen-center {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-}
-
-.btn {
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-sm);
-  font-weight: 500;
-  transition: background 0.2s, color 0.2s;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-.btn-primary:hover {
-  background: var(--accent-dim);
-  color: white;
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-}
-
-.btn-ghost:hover {
-  color: var(--text);
-  background: var(--bg-elevated);
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }

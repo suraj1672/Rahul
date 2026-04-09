@@ -1,28 +1,68 @@
 .baseline-page {
-  max-width: 480px;
+  max-width: 560px;
   margin: 0 auto;
-  padding: 1.5rem;
 }
 
 .baseline-card {
   background: var(--bg-card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 2rem;
 }
 
 .baseline-card h1 {
-  font-size: 1.35rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
 }
 
 .baseline-intro {
   color: var(--text-muted);
-  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
 }
 
+/* Phases row */
+.baseline-phases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.baseline-phase-card {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  background: var(--bg-elevated);
+}
+
+.baseline-phase-card-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-bottom: 0.3rem;
+}
+
+.baseline-phase-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.baseline-phase-card strong {
+  font-family: var(--font-mono);
+  color: var(--accent-light);
+}
+
+/* Instruction */
 .baseline-instruction {
+  font-size: 0.9rem;
+  color: var(--text-muted);
   margin-bottom: 1rem;
+  line-height: 1.6;
 }
 
 .baseline-select,
@@ -31,47 +71,72 @@
   width: 100%;
   max-width: 320px;
   margin-bottom: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
 }
 
-.baseline-card .btn {
+.baseline-card .btn-primary {
   margin-top: 1rem;
+  padding: 0.7rem 1.5rem;
 }
 
+/* Running */
 .baseline-running {
   text-align: center;
-  padding: 1.5rem 0;
+  padding: 2.5rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.baseline-phase {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
+.baseline-running-phase {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 300px;
 }
 
 .baseline-timer {
   font-family: var(--font-mono);
-  font-size: 2rem;
+  font-size: 4rem;
+  font-weight: 700;
   color: var(--accent-light);
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .baseline-signal {
-  font-size: 0.85rem;
-  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  margin-top: 0.25rem;
+  color: var(--calm);
+  display: flex; align-items: center; gap: 0.35rem;
 }
 
+.baseline-signal::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--calm);
+  box-shadow: 0 0 6px var(--calm);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* Done */
 .baseline-done {
   text-align: center;
-  padding: 1rem 0;
+  padding: 2rem 0;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
 }
+
+.baseline-done-icon { font-size: 2.5rem; }
 
 .baseline-done p {
-  margin-bottom: 1rem;
-}
-
-.muted {
+  font-size: 1rem;
   color: var(--text-muted);
 }
+
+.baseline-done .btn { padding: 0.75rem 1.75rem; }

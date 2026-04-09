@@ -7,39 +7,24 @@ import './BaselineTest.css'
 
 type Phase = 'idle' | 'eyes-open' | 'eyes-closed' | 'done'
 
-const EYES_OPEN_SEC = 30
+const EYES_OPEN_SEC   = 30
 const EYES_CLOSED_SEC = 30
 
-// Simple ring tone using Web Audio (beep)
 function playRing() {
   try {
-    const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)()
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.connect(gain)
-    gain.connect(ctx.destination)
-    osc.frequency.value = 800
-    osc.type = 'sine'
-    gain.gain.setValueAtTime(0.3, ctx.currentTime)
-    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5)
-    osc.start(ctx.currentTime)
-    osc.stop(ctx.currentTime + 0.5)
-    // Second beep
-    setTimeout(() => {
-      const osc2 = ctx.createOscillator()
-      const g2 = ctx.createGain()
-      osc2.connect(g2)
-      g2.connect(ctx.destination)
-      osc2.frequency.value = 800
-      osc2.type = 'sine'
-      g2.gain.setValueAtTime(0.3, ctx.currentTime)
-      g2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5)
-      osc2.start(ctx.currentTime)
-      osc2.stop(ctx.currentTime + 0.5)
-    }, 400)
-  } catch {
-    // Fallback: optional audio file could be used
-  }
+    const ctx = new (window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)()
+    const beep = (offset: number) => {
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.connect(gain); gain.connect(ctx.destination)
+      osc.frequency.value = 800; osc.type = 'sine'
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + offset)
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + offset + 0.5)
+      osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.5)
+    }
+    beep(0); beep(0.5)
+  } catch { /* ignore */ }
 }
 
 export default function BaselineTest() {
@@ -59,13 +44,9 @@ export default function BaselineTest() {
     if (phase !== 'eyes-open' && phase !== 'eyes-closed') return
     if (countdown <= 0) {
       if (phase === 'eyes-open') {
-        setPhase('eyes-closed')
-        setCountdown(EYES_CLOSED_SEC)
+        setPhase('eyes-closed'); setCountdown(EYES_CLOSED_SEC)
       } else {
-        if (!ringPlayed.current) {
-          ringPlayed.current = true
-          playRing()
-        }
+        if (!ringPlayed.current) { ringPlayed.current = true; playRing() }
         setPhase('done')
       }
       return
@@ -75,14 +56,11 @@ export default function BaselineTest() {
   }, [phase, countdown])
 
   const startBaseline = () => {
-    setPhase('eyes-open')
-    setCountdown(EYES_OPEN_SEC)
-    ringPlayed.current = false
+    setPhase('eyes-open'); setCountdown(EYES_OPEN_SEC); ringPlayed.current = false
   }
 
   const finishBaseline = () => {
-    setBaselineDone(true)
-    navigate('/dashboard')
+    setBaselineDone(true); navigate('/dashboard')
   }
 
   return (
@@ -90,12 +68,26 @@ export default function BaselineTest() {
       <div className="baseline-card">
         <h1>Baseline test</h1>
         <p className="baseline-intro">
-          We’ll record a short baseline: first with your eyes open, then with your eyes closed. This helps us understand your normal brain activity.
+          A short 60-second calibration — 30 s eyes open, then 30 s eyes closed.
+          This gives us your resting brain-wave signature.
         </p>
+
+        <div className="baseline-phases">
+          <div className="baseline-phase-card">
+            <p className="baseline-phase-card-title">Phase 1</p>
+            <p>Eyes open<br /><strong>30 s</strong></p>
+          </div>
+          <div className="baseline-phase-card">
+            <p className="baseline-phase-card-title">Phase 2</p>
+            <p>Eyes closed<br /><strong>30 s</strong> · ring at end</p>
+          </div>
+        </div>
 
         {phase === 'idle' && (
           <>
-            <p className="baseline-instruction">Make sure your device is connected and you’re in a quiet place. When you’re ready, click Start.</p>
+            <p className="baseline-instruction">
+              Find a quiet spot, sit comfortably, and put your headband on. Select your device below, then press Start.
+            </p>
             {devices.length > 0 && (
               <select value={deviceId} onChange={(e) => setDeviceId(e.target.value)} className="baseline-select">
                 {devices.map((d) => (
@@ -118,21 +110,24 @@ export default function BaselineTest() {
 
         {(phase === 'eyes-open' || phase === 'eyes-closed') && (
           <div className="baseline-running">
-            <p className="baseline-phase">
-              {phase === 'eyes-open' ? 'Keep your eyes open.' : 'Close your eyes and stay relaxed.'}
+            <p className="baseline-running-phase">
+              {phase === 'eyes-open'
+                ? 'Keep your eyes open and stay still.'
+                : 'Close your eyes and breathe slowly.'}
             </p>
-            <p className="baseline-timer">{countdown}s</p>
-            {liveEeg && (
-              <p className="baseline-signal muted">Receiving signal</p>
-            )}
+            <p className="baseline-timer">
+              {Math.floor(countdown / 60)}:{(countdown % 60).toString().padStart(2, '0')}
+            </p>
+            {liveEeg && <span className="baseline-signal">Signal received</span>}
           </div>
         )}
 
         {phase === 'done' && (
           <div className="baseline-done">
-            <p>Baseline recording complete.</p>
+            <span className="baseline-done-icon">✓</span>
+            <p>Baseline complete. You can open your eyes.</p>
             <button type="button" className="btn btn-primary" onClick={finishBaseline}>
-              Continue to test dashboard
+              Go to test dashboard →
             </button>
           </div>
         )}
