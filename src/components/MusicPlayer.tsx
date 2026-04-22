@@ -59,17 +59,41 @@ export default function MusicPlayer({ suggestedSongs, autoPlay = false }: Props)
   if (suggestedSongs.length === 0) return null
 
   return (
-    <div className="music-player">
+    <div className={`music-player ${playing ? 'music-player-playing' : ''}`}>
       <audio
         ref={audioRef}
         src={src ?? undefined}
         onEnded={next}
         onError={() => setPlaying(false)}
       />
-      <div className="music-info">
-        <span className="music-title">{current?.name ?? '–'}</span>
-        <span className="music-category">{current?.category ?? ''}</span>
+
+      <div className="music-player-top">
+        <div className={`music-album ${playing ? 'spinning' : ''}`} aria-hidden="true">
+          <div className="music-album-ring" />
+          <div className="music-album-note">♪</div>
+        </div>
+        <div className="music-info">
+          <span className="music-title">{current?.name ?? '–'}</span>
+          <span className="music-category">{current?.category ?? ''}</span>
+          <div className="music-bars" aria-hidden="true">
+            <span /><span /><span /><span /><span />
+          </div>
+        </div>
       </div>
+
+      <div className="music-queue">
+        {suggestedSongs.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            className={`music-chip ${i === currentIndex ? 'active' : ''}`}
+            onClick={() => { setCurrentIndex(i); setPlaying(true) }}
+          >
+            {s.name}
+          </button>
+        ))}
+      </div>
+
       <div className="music-controls">
         <button type="button" className="music-btn" onClick={prev} aria-label="Previous">⏮</button>
         <button
@@ -82,21 +106,24 @@ export default function MusicPlayer({ suggestedSongs, autoPlay = false }: Props)
           {playing ? '⏸' : '▶'}
         </button>
         <button type="button" className="music-btn" onClick={next} aria-label="Next">⏭</button>
+
+        <div className="music-volume">
+          <span className="music-volume-icon" aria-hidden="true">{volume === 0 ? '🔇' : volume < 0.5 ? '🔈' : '🔊'}</span>
+          <label>
+            <span className="sr-only">Volume</span>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={volume}
+              onChange={(e) => setVolume(Number(e.target.value))}
+            />
+          </label>
+        </div>
       </div>
-      <div className="music-volume">
-        <label>
-          <span className="sr-only">Volume</span>
-          <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.1"
-            value={volume}
-            onChange={(e) => setVolume(Number(e.target.value))}
-          />
-        </label>
-      </div>
-      <p className="music-note">Replace SONG_URLS in MusicPlayer with your calming tracks (e.g. Deep Focus Flow, Ocean Calm).</p>
+
+      <p className="music-note">Replace SONG_URLS in MusicPlayer with your calming tracks.</p>
     </div>
   )
 }

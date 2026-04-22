@@ -1,54 +1,127 @@
 .baseline-page {
-  max-width: 560px;
+  max-width: 620px;
   margin: 0 auto;
 }
 
 .baseline-card {
-  background: var(--bg-card);
+  background:
+    radial-gradient(circle at 0% 100%, rgba(139,92,246,0.08) 0%, transparent 50%),
+    var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  padding: 2rem;
+  padding: 2.25rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.baseline-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: var(--gradient-accent);
+}
+
+.baseline-card-header { margin-bottom: 1.75rem; }
+
+.baseline-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-light);
+  background: rgba(14,165,233,0.1);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
 }
 
 .baseline-card h1 {
-  font-size: 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
   font-weight: 700;
-  margin-bottom: 0.4rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.55rem;
 }
 
 .baseline-intro {
   color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
+  font-size: 0.98rem;
+  line-height: 1.65;
 }
 
 /* Phases row */
 .baseline-phases {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
 }
 
 .baseline-phase-card {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 0.9rem 1rem;
+  padding: 1rem 1.1rem;
   background: var(--bg-elevated);
+  position: relative;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.baseline-phase-card.active {
+  border-color: var(--accent);
+  background: rgba(14,165,233,0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(14,165,233,0.2);
+}
+
+.baseline-phase-card.active::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem; right: 0.55rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  box-shadow: 0 0 8px var(--accent-light);
+  animation: softPulse 1.6s ease-in-out infinite;
+}
+
+.baseline-phase-card.done {
+  opacity: 0.65;
+  border-color: rgba(34,197,94,0.35);
+}
+
+.baseline-phase-card.done::after {
+  content: '✓';
+  position: absolute;
+  top: 0.35rem; right: 0.55rem;
+  color: var(--calm);
+  font-weight: 700;
+  font-size: 0.88rem;
 }
 
 .baseline-phase-card-title {
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   color: var(--text-dim);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
-.baseline-phase-card p {
-  font-size: 0.88rem;
+.baseline-phase-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.baseline-phase-dur {
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
@@ -57,57 +130,95 @@
   color: var(--accent-light);
 }
 
-/* Instruction */
+/* Idle state */
+.baseline-idle { display: flex; flex-direction: column; gap: 0.6rem; }
+
 .baseline-instruction {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  margin-bottom: 1rem;
-  line-height: 1.6;
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
 }
 
 .baseline-select,
 .baseline-manual-id {
   display: block;
   width: 100%;
-  max-width: 320px;
-  margin-bottom: 0.5rem;
+  max-width: 340px;
 }
 
-.baseline-card .btn-primary {
-  margin-top: 1rem;
-  padding: 0.7rem 1.5rem;
+.baseline-start-btn {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+  align-self: flex-start;
 }
 
 /* Running */
 .baseline-running {
   text-align: center;
-  padding: 2.5rem 0 1.5rem;
+  padding: 1.5rem 0 0.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
 .baseline-running-phase {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  max-width: 300px;
+  font-size: 1.1rem;
+  color: var(--text);
+  max-width: 340px;
+  font-weight: 500;
+}
+
+.baseline-timer-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.baseline-timer-ring {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 20px rgba(56,189,248,0.3));
+}
+
+.baseline-timer-inner {
+  position: relative;
+  text-align: center;
+  z-index: 1;
 }
 
 .baseline-timer {
   font-family: var(--font-mono);
-  font-size: 4rem;
+  font-size: 3.6rem;
   font-weight: 700;
   color: var(--accent-light);
   letter-spacing: -0.04em;
   line-height: 1;
 }
 
+.baseline-timer-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
 .baseline-signal {
-  font-size: 0.82rem;
-  margin-top: 0.25rem;
+  font-size: 0.88rem;
   color: var(--calm);
-  display: flex; align-items: center; gap: 0.35rem;
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--calm-bg);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 999px;
 }
 
 .baseline-signal::before {
@@ -128,15 +239,44 @@
 /* Done */
 .baseline-done {
   text-align: center;
-  padding: 2rem 0;
-  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  padding: 2rem 0 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
 }
 
-.baseline-done-icon { font-size: 2.5rem; }
+.baseline-done-icon {
+  font-size: 2.5rem;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--calm-bg);
+  color: var(--calm);
+  border: 2px solid rgba(34,197,94,0.35);
+  box-shadow: 0 0 24px rgba(34,197,94,0.25);
+}
 
-.baseline-done p {
-  font-size: 1rem;
+.baseline-done-msg {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.baseline-done-sub {
+  font-size: 0.92rem;
   color: var(--text-muted);
+  max-width: 380px;
 }
 
-.baseline-done .btn { padding: 0.75rem 1.75rem; }
+.baseline-done .btn {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .baseline-card { padding: 1.75rem 1.25rem; }
+  .baseline-phases { grid-template-columns: 1fr; }
+  .baseline-timer { font-size: 3rem; }
+}

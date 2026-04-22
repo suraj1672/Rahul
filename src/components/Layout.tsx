@@ -1,10 +1,20 @@
-import { Outlet, NavLink, useNavigate } from 'react-router-dom'
+import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useUser } from '@/contexts/UserContext'
 import './Layout.css'
+
+function getInitials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('') || '?'
+}
 
 export default function Layout() {
   const { user, clearUser } = useUser()
   const navigate = useNavigate()
+  const location = useLocation()
 
   const handleStartOver = () => {
     clearUser()
@@ -14,18 +24,26 @@ export default function Layout() {
   return (
     <div className="layout">
       <header className="header">
-        <NavLink to="/dashboard" className="logo">NeuroCalm</NavLink>
+        <NavLink to="/dashboard" className="logo">
+          <span className="logo-mark">⬡</span>
+          <span className="logo-text">NeuroCalm</span>
+        </NavLink>
         <nav className="nav">
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/history">History</NavLink>
         </nav>
         <div className="header-user">
-          <span className="user-name">Hi, {user?.name}</span>
-          <button type="button" className="btn btn-ghost" onClick={handleStartOver}>Start over</button>
+          <div className="user-chip">
+            <span className="user-avatar" aria-hidden="true">{getInitials(user?.name ?? '')}</span>
+            <span className="user-name">Hi, {user?.name}</span>
+          </div>
+          <button type="button" className="btn btn-ghost header-btn" onClick={handleStartOver}>Start over</button>
         </div>
       </header>
-      <main className="main">
-        <Outlet />
+      <main className="main" key={location.pathname}>
+        <div className="main-inner fade-in-up">
+          <Outlet />
+        </div>
       </main>
     </div>
   )

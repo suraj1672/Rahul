@@ -11,6 +11,14 @@ function getTestById(id: GeneralTestId) {
   return GENERAL_TESTS.find((t) => t.id === id)
 }
 
+const TEST_ACCENT: Record<GeneralTestId, { gradient: string; icon: string }> = {
+  resting:    { gradient: 'linear-gradient(135deg, #0c2a4a 0%, #0d3d5c 100%)', icon: '🧘' },
+  relaxation: { gradient: 'linear-gradient(135deg, #0c3030 0%, #054040 100%)', icon: '🌊' },
+  cognitive:  { gradient: 'linear-gradient(135deg, #1a1a40 0%, #0e0e30 100%)', icon: '🧮' },
+  stress:     { gradient: 'linear-gradient(135deg, #3d0a0a 0%, #2a0404 100%)', icon: '⚡' },
+  emotional:  { gradient: 'linear-gradient(135deg, #2d1a00 0%, #3d1a10 100%)', icon: '💛' },
+}
+
 function formatValue(v: unknown): string {
   if (v == null) return '–'
   if (typeof v === 'number') return Number.isInteger(v) ? String(v) : v.toFixed(3)
@@ -62,21 +70,25 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard">
-      <div className="dashboard-header">
-        <h1>Welcome back, {user?.name} 👋</h1>
+      <div className="dashboard-header fade-in-up">
+        <p className="dashboard-greeting">Welcome back</p>
+        <h1>
+          Hi, <span className="gradient-text">{user?.name}</span>
+          <span className="dashboard-wave" aria-hidden="true">👋</span>
+        </h1>
         <p className="dashboard-intro">
-          Recommended tests based on: <strong>{reasonLabel}</strong>
+          Recommended tests based on <strong>{reasonLabel}</strong>
         </p>
       </div>
 
       {/* ── Live sensor panel ──────────────────────────────── */}
-      <div className="sensor-panel">
+      <div className="sensor-panel fade-in-up">
         <div className="sensor-panel-top">
           <h2>
             <span className="live-dot" />
             Live sensor data
           </h2>
-          {lastUpdated && <span className="muted">Updated {lastUpdated}</span>}
+          {lastUpdated && <span className="sensor-updated-pill">Updated {lastUpdated}</span>}
         </div>
 
         <div className="sensor-device-select">
@@ -92,6 +104,7 @@ export default function Dashboard() {
                   className={`device-pill ${sensorDeviceId === d.id && !sensorManualId.trim() ? 'active' : ''}`}
                   onClick={() => { setSensorDeviceId(d.id); setSensorManualId('') }}
                 >
+                  <span className="device-pill-dot" />
                   {d.id}
                 </button>
               ))}
@@ -106,7 +119,7 @@ export default function Dashboard() {
           />
           {activeSensorId && (
             <p className="sensor-path">
-              Firebase: <code>{DB_PATHS.eegLive(activeSensorId)}</code>
+              Firebase path <code>{DB_PATHS.eegLive(activeSensorId)}</code>
             </p>
           )}
         </div>
@@ -116,9 +129,12 @@ export default function Dashboard() {
         {activeSensorId && !sensorError && (
           <div className="sensor-values-card">
             {!hasData ? (
-              <p className="muted">Waiting for data from NodeMCU {activeSensorId}…</p>
+              <div className="sensor-waiting">
+                <div className="sensor-waiting-pulse" />
+                <p className="muted">Waiting for data from NodeMCU <strong>{activeSensorId}</strong>…</p>
+              </div>
             ) : (
-              <div className="sensor-values">
+              <div className="sensor-values stagger">
                 {sensorEntries.map(({ key, value }) => (
                   <div key={key} className="sensor-row">
                     <span className="sensor-key">{key}</span>
@@ -133,34 +149,56 @@ export default function Dashboard() {
 
       {/* ── Recommended tests ─────────────────────────────── */}
       <div className="dashboard-section">
-        <p className="section-title">Recommended for you</p>
-        <div className="test-grid">
-          {recommended.map((t) => (
-            <Link key={t!.id} to={`/test/${t!.id}`} className="test-card">
-              <span className="test-card-name">{t!.name}</span>
-              <span className="test-card-desc">{t!.description}</span>
-              <span className="test-card-dur">{t!.durationSec}s</span>
-            </Link>
-          ))}
+        <div className="section-title-row">
+          <p className="section-title">✨ Recommended for you</p>
+          <span className="section-hint">Based on your goals</span>
+        </div>
+        <div className="test-grid stagger">
+          {recommended.map((t) => {
+            const accent = TEST_ACCENT[t!.id as GeneralTestId]
+            return (
+              <Link key={t!.id} to={`/test/${t!.id}`} className="test-card test-card-featured" style={{ background: accent.gradient }}>
+                <span className="test-card-icon">{accent.icon}</span>
+                <span className="test-card-name">{t!.name}</span>
+                <span className="test-card-desc">{t!.description}</span>
+                <span className="test-card-footer">
+                  <span className="test-card-dur">{t!.durationSec}s</span>
+                  <span className="test-card-go">Start →</span>
+                </span>
+              </Link>
+            )
+          })}
         </div>
       </div>
 
       {/* ── All tests ─────────────────────────────────────── */}
       <div className="dashboard-section">
-        <p className="section-title">All tests</p>
-        <div className="test-grid">
-          {general.map((t) => (
-            <Link key={t.id} to={`/test/${t.id}`} className="test-card">
-              <span className="test-card-name">{t.name}</span>
-              <span className="test-card-desc">{t.description}</span>
-              <span className="test-card-dur">{t.durationSec}s</span>
-            </Link>
-          ))}
+        <div className="section-title-row">
+          <p className="section-title">🧪 All tests</p>
+          <span className="section-hint">Explore every experiment</span>
+        </div>
+        <div className="test-grid stagger">
+          {general.map((t) => {
+            const accent = TEST_ACCENT[t.id as GeneralTestId]
+            return (
+              <Link key={t.id} to={`/test/${t.id}`} className="test-card">
+                <span className="test-card-icon-sm" aria-hidden="true">{accent.icon}</span>
+                <span className="test-card-name">{t.name}</span>
+                <span className="test-card-desc">{t.description}</span>
+                <span className="test-card-footer">
+                  <span className="test-card-dur">{t.durationSec}s</span>
+                  <span className="test-card-go">Start →</span>
+                </span>
+              </Link>
+            )
+          })}
         </div>
       </div>
 
       <p className="dashboard-footer">
-        <Link to="/history">View test history →</Link>
+        <Link to="/history" className="dashboard-footer-link">
+          View test history <span aria-hidden="true">→</span>
+        </Link>
       </p>
     </div>
   )

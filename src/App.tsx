@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { UserProvider, useUser } from '@/contexts/UserContext'
 import Layout from '@/components/Layout'
+import Landing from '@/pages/Landing'
 import Welcome from '@/pages/Welcome'
 import ConnectDevice from '@/pages/ConnectDevice'
 import BaselineTest from '@/pages/BaselineTest'
@@ -22,7 +23,8 @@ function AppRoutes() {
   if (!user) {
     return (
       <Routes>
-        <Route path="/" element={<Welcome />} />
+        <Route path="/" element={<Landing />} />
+        <Route path="/signup" element={<Welcome />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     )

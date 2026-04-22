@@ -63,28 +63,41 @@ export default function BaselineTest() {
     setBaselineDone(true); navigate('/dashboard')
   }
 
+  const phaseTotal = phase === 'eyes-open' ? EYES_OPEN_SEC : phase === 'eyes-closed' ? EYES_CLOSED_SEC : 0
+  const phaseProgress = phaseTotal > 0 ? ((phaseTotal - countdown) / phaseTotal) * 100 : 0
+
+  // SVG ring math
+  const RADIUS = 88
+  const CIRCUMFERENCE = 2 * Math.PI * RADIUS
+  const dashOffset = CIRCUMFERENCE * (1 - phaseProgress / 100)
+
   return (
     <div className="baseline-page">
       <div className="baseline-card">
-        <h1>Baseline test</h1>
-        <p className="baseline-intro">
-          A short 60-second calibration — 30 s eyes open, then 30 s eyes closed.
-          This gives us your resting brain-wave signature.
-        </p>
+        <div className="baseline-card-header">
+          <span className="baseline-badge">Calibration</span>
+          <h1>Baseline test</h1>
+          <p className="baseline-intro">
+            A short 60-second calibration — 30 seconds eyes open, then 30 seconds eyes closed.
+            This gives us your resting brain-wave signature.
+          </p>
+        </div>
 
-        <div className="baseline-phases">
-          <div className="baseline-phase-card">
+        <div className="baseline-phases stagger">
+          <div className={`baseline-phase-card ${phase === 'eyes-open' ? 'active' : ''} ${phase === 'eyes-closed' || phase === 'done' ? 'done' : ''}`}>
             <p className="baseline-phase-card-title">Phase 1</p>
-            <p>Eyes open<br /><strong>30 s</strong></p>
+            <p className="baseline-phase-name">👁 Eyes open</p>
+            <p className="baseline-phase-dur"><strong>30 s</strong></p>
           </div>
-          <div className="baseline-phase-card">
+          <div className={`baseline-phase-card ${phase === 'eyes-closed' ? 'active' : ''} ${phase === 'done' ? 'done' : ''}`}>
             <p className="baseline-phase-card-title">Phase 2</p>
-            <p>Eyes closed<br /><strong>30 s</strong> · ring at end</p>
+            <p className="baseline-phase-name">😌 Eyes closed</p>
+            <p className="baseline-phase-dur"><strong>30 s</strong> · ring at end</p>
           </div>
         </div>
 
         {phase === 'idle' && (
-          <>
+          <div className="baseline-idle fade-in-up">
             <p className="baseline-instruction">
               Find a quiet spot, sit comfortably, and put your headband on. Select your device below, then press Start.
             </p>
@@ -102,31 +115,59 @@ export default function BaselineTest() {
               onChange={(e) => setManualId(e.target.value)}
               className="baseline-manual-id"
             />
-            <button type="button" className="btn btn-primary" onClick={startBaseline}>
-              Start baseline test
+            <button type="button" className="btn btn-primary baseline-start-btn" onClick={startBaseline}>
+              ▶ Start baseline test
             </button>
-          </>
+          </div>
         )}
 
         {(phase === 'eyes-open' || phase === 'eyes-closed') && (
-          <div className="baseline-running">
+          <div className="baseline-running fade-in">
             <p className="baseline-running-phase">
               {phase === 'eyes-open'
                 ? 'Keep your eyes open and stay still.'
                 : 'Close your eyes and breathe slowly.'}
             </p>
-            <p className="baseline-timer">
-              {Math.floor(countdown / 60)}:{(countdown % 60).toString().padStart(2, '0')}
-            </p>
+
+            <div className="baseline-timer-wrap">
+              <svg width="220" height="220" viewBox="0 0 200 200" className="baseline-timer-ring">
+                <defs>
+                  <linearGradient id="baselineRingGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%"  stopColor="#38bdf8" />
+                    <stop offset="100%" stopColor="#a78bfa" />
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r={RADIUS}
+                  stroke="rgba(56,189,248,0.12)" strokeWidth="6" fill="none" />
+                <circle cx="100" cy="100" r={RADIUS}
+                  stroke="url(#baselineRingGrad)"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  fill="none"
+                  strokeDasharray={CIRCUMFERENCE}
+                  strokeDashoffset={dashOffset}
+                  transform="rotate(-90 100 100)"
+                  style={{ transition: 'stroke-dashoffset 1s linear' }}
+                />
+              </svg>
+              <div className="baseline-timer-inner">
+                <p className="baseline-timer">
+                  {Math.floor(countdown / 60)}:{(countdown % 60).toString().padStart(2, '0')}
+                </p>
+                <p className="baseline-timer-label">{phase === 'eyes-open' ? 'Phase 1 / 2' : 'Phase 2 / 2'}</p>
+              </div>
+            </div>
+
             {liveEeg && <span className="baseline-signal">Signal received</span>}
           </div>
         )}
 
         {phase === 'done' && (
-          <div className="baseline-done">
+          <div className="baseline-done scale-in">
             <span className="baseline-done-icon">✓</span>
-            <p>Baseline complete. You can open your eyes.</p>
-            <button type="button" className="btn btn-primary" onClick={finishBaseline}>
+            <p className="baseline-done-msg">Baseline complete. You can open your eyes.</p>
+            <p className="baseline-done-sub">We've captured your resting signature — ready for your first test.</p>
+            <button type="button" className="btn btn-primary baseline-start-btn" onClick={finishBaseline}>
               Go to test dashboard →
             </button>
           </div>
