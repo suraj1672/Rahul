@@ -1,0 +1,80 @@
+.assessments-page h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.assessments-intro {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.assess-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.assess-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.assess-card.recommended {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(14,165,233,0.2);
+}
+
+.assess-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.assess-card h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.assess-dur {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-light);
+  white-space: nowrap;
+}
+
+.assess-card p,
+.assess-card li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.assess-card strong { color: var(--text); }
+
+.assess-card ol {
+  margin: 0.35rem 0 0 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.assess-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+  margin-bottom: 0.75rem;
+}

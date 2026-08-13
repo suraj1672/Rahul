@@ -1,0 +1,57 @@
+.music-page h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.music-intro {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.music-level-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.music-level-tab {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.music-level-tab.active {
+  background: rgba(14,165,233,0.15);
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+.music-song-list {
+  list-style: none;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 480px;
+}
+
+.music-song-list li {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.music-song-list span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}

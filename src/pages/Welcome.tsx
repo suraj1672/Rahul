@@ -33,7 +33,6 @@ export default function Welcome() {
 
   return (
     <div className="welcome-page">
-      {/* ── Left hero ─────────────────────────────── */}
       <div className="welcome-hero">
         <div className="welcome-hero-bg" aria-hidden="true">
           <div className="welcome-orb welcome-orb-1" />
@@ -62,13 +61,12 @@ export default function Welcome() {
         </div>
       </div>
 
-      {/* ── Right form ────────────────────────────── */}
       <div className="welcome-form-panel">
         <div className="welcome-card fade-in-up">
           <div className="welcome-card-top">
             <p className="welcome-step-label">Step 1 of 3 · Your profile</p>
-            <h2>Get started</h2>
-            <p className="welcome-intro">Tell us a little about you to personalise your tests.</p>
+            <h2>Sign up / Login</h2>
+            <p className="welcome-intro">Create your profile to personalise assessments. Name and reason are required; age is optional.</p>
           </div>
 
           <div className="welcome-progress">
@@ -97,7 +95,7 @@ export default function Welcome() {
                 placeholder="e.g. 17" inputMode="numeric" />
             </label>
             <label className="welcome-label">
-              <span className="welcome-label-head">Why have you come to the site? <span className="required">*</span></span>
+              <span className="welcome-label-head">Reason for coming to the website <span className="required">*</span></span>
               <select value={reason} onChange={(e) => setReason(e.target.value)} required>
                 <option value="">Select a reason…</option>
                 {REASONS.map((r) => (

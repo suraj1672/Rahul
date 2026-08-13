@@ -11,6 +11,18 @@ function getInitials(name: string): string {
     .join('') || '?'
 }
 
+const NAV_ITEMS = [
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/results', label: 'More about test results' },
+  { to: '/assessments', label: 'Assessments' },
+  { to: '/music', label: 'Music Recommendations' },
+  { to: '/adaptive-music', label: 'Adaptive Calm Music' },
+  { to: '/history', label: 'History' },
+  { to: '/connect', label: 'Device connection' },
+  { to: '/profile', label: 'Profile' },
+  { to: '/about', label: 'About' },
+]
+
 export default function Layout() {
   const { user, clearUser } = useUser()
   const navigate = useNavigate()
@@ -29,8 +41,9 @@ export default function Layout() {
           <span className="logo-text">NeuroCalm</span>
         </NavLink>
         <nav className="nav">
-          <NavLink to="/dashboard">Dashboard</NavLink>
-          <NavLink to="/history">History</NavLink>
+          {NAV_ITEMS.map((item) => (
+            <NavLink key={item.to} to={item.to}>{item.label}</NavLink>
+          ))}
         </nav>
         <div className="header-user">
           <div className="user-chip">

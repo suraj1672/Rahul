@@ -1,8 +1,11 @@
 import React, { createContext, useContext, useCallback, useState } from 'react'
+import type { BaselineMetrics } from '@/lib/constants'
 
 const STORAGE_KEY = 'neurocalm_user'
 const LOCAL_ID_KEY = 'neurocalm_local_id'
 const ONBOARDING_KEY = 'neurocalm_onboarding'
+const BASELINE_KEY = 'neurocalm_baseline'
+const DEVICE_KEY = 'neurocalm_device_id'
 
 export type UserInfo = {
   name: string
@@ -49,6 +52,16 @@ function setOnboarding(state: OnboardingState) {
   localStorage.setItem(ONBOARDING_KEY, JSON.stringify(state))
 }
 
+function getBaseline(): BaselineMetrics | null {
+  try {
+    const raw = localStorage.getItem(BASELINE_KEY)
+    if (!raw) return null
+    return JSON.parse(raw) as BaselineMetrics
+  } catch {
+    return null
+  }
+}
+
 function getOrCreateLocalId(): string {
   let id = localStorage.getItem(LOCAL_ID_KEY)
   if (!id) {
@@ -61,11 +74,16 @@ function getOrCreateLocalId(): string {
 type UserContextValue = {
   user: UserInfo | null
   setUserInfo: (info: { name: string; email: string; age: string; reason: string }) => void
+  updateProfile: (info: Partial<{ name: string; email: string; age: string; reason: string }>) => void
   clearUser: () => void
   localId: string | null
   onboarding: OnboardingState
   setDeviceConnected: (v: boolean) => void
   setBaselineDone: (v: boolean) => void
+  baseline: BaselineMetrics | null
+  saveBaseline: (metrics: BaselineMetrics) => void
+  selectedDeviceId: string
+  setSelectedDeviceId: (id: string) => void
 }
 
 const UserContext = createContext<UserContextValue | null>(null)
@@ -74,6 +92,10 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserInfo | null>(() => getStored())
   const [localId] = useState(() => getOrCreateLocalId())
   const [onboarding, setOnboardingState] = useState<OnboardingState>(() => getOnboarding())
+  const [baseline, setBaseline] = useState<BaselineMetrics | null>(() => getBaseline())
+  const [selectedDeviceId, setSelectedDeviceIdState] = useState(
+    () => localStorage.getItem(DEVICE_KEY) ?? ''
+  )
 
   const setUserInfo = useCallback((info: { name: string; email: string; age: string; reason: string }) => {
     const next: UserInfo = {
@@ -87,11 +109,30 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     setUser(next)
   }, [localId])
 
+  const updateProfile = useCallback((info: Partial<{ name: string; email: string; age: string; reason: string }>) => {
+    setUser((prev) => {
+      if (!prev) return prev
+      const next: UserInfo = {
+        ...prev,
+        name: info.name?.trim() ?? prev.name,
+        email: info.email?.trim() ?? prev.email,
+        age: info.age?.trim() ?? prev.age,
+        reason: info.reason?.trim() ?? prev.reason,
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+      return next
+    })
+  }, [])
+
   const clearUser = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY)
     localStorage.removeItem(ONBOARDING_KEY)
+    localStorage.removeItem(BASELINE_KEY)
+    localStorage.removeItem(DEVICE_KEY)
     setUser(null)
     setOnboardingState({ deviceConnected: false, baselineDone: false })
+    setBaseline(null)
+    setSelectedDeviceIdState('')
   }, [])
 
   const setDeviceConnected = useCallback((v: boolean) => {
@@ -106,16 +147,34 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     setOnboardingState(next)
   }, [])
 
+  const saveBaseline = useCallback((metrics: BaselineMetrics) => {
+    localStorage.setItem(BASELINE_KEY, JSON.stringify(metrics))
+    setBaseline(metrics)
+    const next = { ...getOnboarding(), baselineDone: true }
+    setOnboarding(next)
+    setOnboardingState(next)
+  }, [])
+
+  const setSelectedDeviceId = useCallback((id: string) => {
+    localStorage.setItem(DEVICE_KEY, id)
+    setSelectedDeviceIdState(id)
+  }, [])
+
   return (
     <UserContext.Provider
       value={{
         user,
         setUserInfo,
+        updateProfile,
         clearUser,
         localId,
         onboarding,
         setDeviceConnected,
         setBaselineDone,
+        baseline,
+        saveBaseline,
+        selectedDeviceId,
+        setSelectedDeviceId,
       }}
     >
       {children}

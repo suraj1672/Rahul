@@ -275,6 +275,38 @@
   margin-top: 0.5rem;
 }
 
+.baseline-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+}
+
+.baseline-metrics div {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: left;
+}
+
+.baseline-metrics span {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.baseline-metrics strong {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--accent-light);
+}
+
 @media (max-width: 600px) {
   .baseline-card { padding: 1.75rem 1.25rem; }
   .baseline-phases { grid-template-columns: 1fr; }

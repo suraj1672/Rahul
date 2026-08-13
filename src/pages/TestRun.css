@@ -614,3 +614,61 @@
   .test-run-timer { font-size: 3rem; }
   .subtraction-current { font-size: 2.8rem; }
 }
+
+/* ─── Stroop ─────────────────────────────────────────────── */
+.stroop-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.stroop-prompt {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.stroop-word {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.stroop-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.stroop-btn {
+  background: var(--bg-elevated);
+  border: 2px solid;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* ─── Memory ─────────────────────────────────────────────── */
+.memory-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.memory-item {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent-light);
+  min-height: 2.5rem;
+}
+
+.memory-input {
+  width: 100%;
+}

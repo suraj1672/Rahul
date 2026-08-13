@@ -201,6 +201,46 @@
 
 .result-actions .btn { padding: 0.8rem 1.6rem; font-size: 0.95rem; }
 
+.result-stress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.65rem;
+}
+
+.result-stress-grid div {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-xs);
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.result-stress-grid span {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.result-stress-grid strong {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--accent-light);
+}
+
+.result-feedback {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
 @media (max-width: 720px) {
   .result-hero { grid-template-columns: 1fr; gap: 1.25rem; }
   .result-section { padding: 1.25rem 1.25rem; }

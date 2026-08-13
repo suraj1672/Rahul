@@ -1,111 +1,125 @@
+import { useMemo, useState } from 'react'
 import { useUser } from '@/contexts/UserContext'
 import { useUserSessions } from '@/hooks/useEegSessions'
-import { GENERAL_TESTS } from '@/lib/constants'
+import { useMusicSessions } from '@/hooks/useMusicSessions'
+import { getTestById } from '@/lib/constants'
 import { getStressLabel, getStressColor } from '@/lib/stress'
 import './History.css'
 
-const TEST_ICON: Record<string, string> = {
-  resting: '🧘', relaxation: '🌊', cognitive: '🧮', stress: '⚡', emotional: '💛',
-}
-
-function timeAgo(date: Date): string {
-  const diff = Date.now() - date.getTime()
-  const mins = Math.floor(diff / 60_000)
-  if (mins < 1) return 'just now'
-  if (mins < 60) return `${mins}m ago`
-  const hrs = Math.floor(mins / 60)
-  if (hrs < 24) return `${hrs}h ago`
-  const days = Math.floor(hrs / 24)
-  if (days < 30) return `${days}d ago`
-  return date.toLocaleDateString()
-}
+type FilterKind = 'all' | 'assessment' | 'adaptive_music'
 
 export default function History() {
   const { user } = useUser()
   const { sessions, loading } = useUserSessions(user?.localId ?? null)
+  const { sessions: musicSessions, loading: musicLoading } = useMusicSessions(user?.localId ?? null)
+  const [kind, setKind] = useState<FilterKind>('all')
+  const [outcome, setOutcome] = useState('all')
 
-  const testTypeName = (id: string) => GENERAL_TESTS.find((t) => t.id === id)?.name ?? id
+  const testTypeName = (id: string) => getTestById(id)?.name ?? id
 
-  const total = sessions.length
-  const calmCount     = sessions.filter((s) => s.finalStressLevel === 'calm').length
-  const moderateCount = sessions.filter((s) => s.finalStressLevel === 'moderate').length
-  const stressCount   = sessions.filter((s) => s.finalStressLevel === 'stress').length
-  const avgIndex = sessions.length > 0
-    ? sessions.reduce((a, s) => a + (s.avgStressIndex ?? 0), 0) / sessions.length
-    : 0
+  const rows = useMemo(() => {
+    const assessments = sessions.map((s) => ({
+      id: s.id,
+      kind: 'assessment' as const,
+      title: testTypeName(s.testType),
+      start: s.startTime,
+      duration: s.durationSec ?? Math.round(((s.endTime ?? s.startTime) - s.startTime) / 1000),
+      initial: s.stressScore,
+      final: s.stressScore,
+      reduction: undefined as number | undefined,
+      outcome: s.finalStressLevel,
+      music: s.recommendedMusic?.join(', '),
+      rating: undefined as number | undefined,
+      tempo: undefined as number | undefined,
+      instrument: undefined as string | undefined,
+      bands: s.eegBands,
+      feedback: s.userFeedback,
+      level: (s.finalStressLevel as 'calm' | 'moderate' | 'stress') ?? 'moderate',
+    }))
+    const music = musicSessions.map((s) => ({
+      id: s.sessionId,
+      kind: 'adaptive_music' as const,
+      title: 'Adaptive Calm Music',
+      start: s.startedAt,
+      duration: s.durationSec ?? 0,
+      initial: s.initialStress,
+      final: s.finalStress,
+      reduction: s.stressReduction,
+      outcome: s.outcome,
+      music: s.bestInstrument,
+      rating: s.userRating,
+      tempo: s.bestTempo,
+      instrument: s.bestInstrument,
+      bands: undefined,
+      feedback: s.userFeedback,
+      level: (s.finalStress != null && s.finalStress <= 33 ? 'calm' : s.finalStress != null && s.finalStress <= 66 ? 'moderate' : 'stress') as 'calm' | 'moderate' | 'stress',
+    }))
+    return [...assessments, ...music]
+      .filter((r) => kind === 'all' || r.kind === kind)
+      .filter((r) => outcome === 'all' || r.outcome === outcome)
+      .sort((a, b) => b.start - a.start)
+  }, [sessions, musicSessions, kind, outcome])
 
   return (
     <div className="history-page">
-      <div className="history-header fade-in-up">
-        <p className="history-eyebrow">Your archive</p>
-        <h1>Test <span className="gradient-text">history</span></h1>
-        <p className="history-intro">All your saved EEG test sessions — keep tracking to see patterns.</p>
+      <h1>Session History</h1>
+      <p className="history-intro">
+        Assessment sessions and adaptive music sessions, including stress change, music used, and ratings.
+      </p>
+
+      <div className="history-filters">
+        <select value={kind} onChange={(e) => setKind(e.target.value as FilterKind)}>
+          <option value="all">All types</option>
+          <option value="assessment">Assessments</option>
+          <option value="adaptive_music">Adaptive music</option>
+        </select>
+        <select value={outcome} onChange={(e) => setOutcome(e.target.value)}>
+          <option value="all">All outcomes</option>
+          <option value="improved">Improved</option>
+          <option value="unchanged">Unchanged</option>
+          <option value="worsened">Worsened</option>
+          <option value="calm">Calm</option>
+          <option value="moderate">Moderate</option>
+          <option value="stress">Stress</option>
+        </select>
       </div>
 
-      {!loading && sessions.length > 0 && (
-        <div className="history-stats stagger">
-          <div className="history-stat">
-            <span className="history-stat-label">Total sessions</span>
-            <span className="history-stat-num">{total}</span>
-          </div>
-          <div className="history-stat">
-            <span className="history-stat-label">Avg stress index</span>
-            <span className="history-stat-num">{avgIndex.toFixed(2)}</span>
-          </div>
-          <div className="history-stat history-stat-calm">
-            <span className="history-stat-label">🌿 Calm</span>
-            <span className="history-stat-num">{calmCount}</span>
-          </div>
-          <div className="history-stat history-stat-mod">
-            <span className="history-stat-label">⚖️ Moderate</span>
-            <span className="history-stat-num">{moderateCount}</span>
-          </div>
-          <div className="history-stat history-stat-stress">
-            <span className="history-stat-label">⚠️ Stressed</span>
-            <span className="history-stat-num">{stressCount}</span>
-          </div>
-        </div>
-      )}
-
-      {loading ? (
-        <div className="history-empty">
-          <p className="muted">Loading your sessions…</p>
-        </div>
-      ) : sessions.length === 0 ? (
-        <div className="history-empty fade-in">
-          <span className="history-empty-icon" aria-hidden="true">📭</span>
-          <p className="history-empty-title">No sessions yet</p>
-          <p className="muted">Run a test and it'll show up here.</p>
-        </div>
+      {loading || musicLoading ? (
+        <p className="muted">Loading…</p>
+      ) : rows.length === 0 ? (
+        <p className="muted">No sessions yet. Run an assessment or an Adaptive Calm Music session.</p>
       ) : (
-        <div className="history-list stagger">
-          {sessions.map((s) => {
-            const level = (s.finalStressLevel as 'calm' | 'moderate' | 'stress') ?? 'moderate'
-            const color = getStressColor(level)
+        <div className="history-list">
+          {rows.map((s) => {
+            const date = new Date(s.start)
             return (
-              <div key={s.id} className="history-card" style={{ '--level-color': color } as React.CSSProperties}>
-                <div className="history-card-main">
-                  <span className="history-icon" aria-hidden="true">{TEST_ICON[s.testType] ?? '🧠'}</span>
-                  <div className="history-card-body">
-                    <div className="history-card-header">
-                      <span className="history-type">{testTypeName(s.testType)}</span>
-                      <span className="history-level" style={{ color }}>
-                        {getStressLabel(level)}
-                      </span>
-                    </div>
-                    <div className="history-card-meta">
-                      <span>📅 {new Date(s.startTime).toLocaleString()}</span>
-                      <span className="history-ago">{timeAgo(new Date(s.startTime))}</span>
-                    </div>
-                    <div className="history-card-meta">
-                      <span>📟 Device {s.deviceId}</span>
-                      <span>📊 {s.readings?.length ?? 0} readings</span>
-                      {s.avgStressIndex != null && (
-                        <span>📈 Avg {s.avgStressIndex.toFixed(2)}</span>
-                      )}
-                    </div>
-                  </div>
+              <div key={s.id} className="history-card">
+                <div className="history-card-header">
+                  <span className="history-type">{s.title}</span>
+                  <span className="history-level" style={{ color: getStressColor(s.level) }}>
+                    {s.kind === 'adaptive_music' && s.reduction != null
+                      ? `${s.reduction}% change`
+                      : s.initial != null
+                        ? `Score ${s.initial}`
+                        : getStressLabel(s.level)}
+                  </span>
                 </div>
+                <div className="history-card-meta">
+                  <span>{date.toLocaleDateString()} · {date.toLocaleTimeString()}</span>
+                  <span>Duration: {s.duration}s</span>
+                  {s.initial != null && <span>Initial: {s.initial}</span>}
+                  {s.final != null && s.kind === 'adaptive_music' && <span>Final: {s.final}</span>}
+                  {s.tempo != null && <span>Best tempo: {s.tempo}</span>}
+                  {s.instrument && <span>Best instrument: {s.instrument}</span>}
+                  {s.rating != null && <span>Rating: {s.rating}/5</span>}
+                </div>
+                {s.bands && (
+                  <div className="history-bands">
+                    α {(s.bands.alpha ?? 0).toFixed(3)} · β {(s.bands.beta ?? 0).toFixed(3)} · θ {(s.bands.theta ?? 0).toFixed(3)}
+                  </div>
+                )}
+                {s.music && <p className="history-music">Music: {s.music}</p>}
+                {s.feedback && <p className="history-feedback">Feedback: {s.feedback}</p>}
               </div>
             )
           })}

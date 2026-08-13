@@ -260,6 +260,7 @@
 }
 
 .required { color: var(--stress); }
+.optional { color: var(--text-dim); font-weight: 400; font-size: 0.8rem; }
 
 .welcome-form .btn-block {
   width: 100%;

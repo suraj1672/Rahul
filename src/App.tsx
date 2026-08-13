@@ -9,6 +9,12 @@ import Dashboard from '@/pages/Dashboard'
 import TestRun from '@/pages/TestRun'
 import TestResult from '@/pages/TestResult'
 import History from '@/pages/History'
+import Assessments from '@/pages/Assessments'
+import Profile from '@/pages/Profile'
+import AboutStress from '@/pages/AboutStress'
+import MusicRecommendations from '@/pages/MusicRecommendations'
+import TestResultsAnalysis from '@/pages/TestResultsAnalysis'
+import AdaptiveMusic from '@/pages/AdaptiveMusic'
 
 function OnboardingRedirect() {
   const { onboarding } = useUser()
@@ -37,9 +43,15 @@ function AppRoutes() {
         <Route path="connect" element={<ConnectDevice />} />
         <Route path="baseline" element={<BaselineTest />} />
         <Route path="dashboard" element={<Dashboard />} />
+        <Route path="assessments" element={<Assessments />} />
         <Route path="test/:testId" element={<TestRun />} />
         <Route path="test/:testId/result" element={<TestResult />} />
+        <Route path="results" element={<TestResultsAnalysis />} />
+        <Route path="music" element={<MusicRecommendations />} />
+        <Route path="adaptive-music" element={<AdaptiveMusic />} />
         <Route path="history" element={<History />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="about" element={<AboutStress />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

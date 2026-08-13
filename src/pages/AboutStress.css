@@ -1,0 +1,66 @@
+.about-page {
+  max-width: 720px;
+}
+
+.about-page h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.about-lead {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.about-section {
+  margin-bottom: 1.75rem;
+}
+
+.about-section h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.about-section p,
+.about-section li {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.about-section ul {
+  margin: 0.5rem 0 0.75rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.about-section strong { color: var(--text); }
+
+.about-section code,
+.about-formula {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 0.15rem 0.4rem;
+  color: var(--accent-light);
+}
+
+.about-formula {
+  display: block;
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+}
+
+.about-limitations {
+  background: var(--stress-bg);
+  border: 1px solid rgba(244,63,94,0.25);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+}
